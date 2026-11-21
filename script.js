@@ -24,7 +24,7 @@ function renderTickets() {
             status = 'Не выполнена';
         }
 
-        li.textContent = `Проблема: ${el.title} · Комната: ${el.room} · Категория: ${el.category} · Статус: ${status}`;
+        li.textContent = `Проблема: ${el.title} · Комната: ${el.romm} · Категория: ${el.category} · Статус: ${status}`;
         mess.append(li);
     });
 }
