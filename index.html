@@ -14,30 +14,30 @@
     <div>
         <input type="text" id="WhatHappened">
         <label for="WhatHappened">Что случилось?</label>
-    </div>
-    <div>
         <input type="text" id="Where">
         <label for="">Где?</label>
+        <select name="" id="problemSelect">
+            <option value="">Выберите категорию</option>
+            <option value="0">Проектор не включается</option>
+            <option value="1">Не закрывается окно</option>
+            <option value="2">В коридоре не горит свет</option>
+        </select>
     </div>
     <div>
-    <input type="checkbox" id="honesty">
-    <label for="honesty"></label>
-    <select name="" id="problemSelect">
-        <option value="">Выберите категорию</option>
-        <option value="0">Проектор не включается</option>
-        <option value="1">Не закрывается окно</option>
-        <option value="2">В коридоре не горит свет</option>
-    </select>
-    </div>
-    <div>
-        <button id = "addButton">Добавить заявку</button>
-        <p id = 'error'></p>
+        <button id="addButton">Добавить заявку</button>
+        <p id='error'></p>
         <ul id="message"></ul>
-    </div>  
-    <div id="open">
-        <input type="checkbox" id = "free">
-        <label for="free">только открытые заявки</label>
     </div>
+    <div id="open">
+        <input type="checkbox" id="free">
+        <label for="free">только открытые заявки</label>
+        <ul id = "onlyopen"></ul>
+        <p id="false"></p>
+    </div>
+    <div>
+    </div>
+
+
     <script src="script.js"></script>
 </body>
 
