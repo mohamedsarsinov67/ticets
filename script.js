@@ -4,62 +4,85 @@ const w = document.getElementById(`Where`)
 const ab = document.getElementById(`addButton`)
 const mess = document.getElementById(`message`)
 const er = document.getElementById(`error`)
-const open = document.getElementById(`open`)
 const free = document.getElementById("free")
-const fls = document.getElementById("false")
-const oo = document.getElementById("onlyopen")
-const tickets = [{ title: `Проектор не включается`, romm: `203`, category: `Оборудование`, done: false },
-{ title: `Не закрывается окно`, romm: `105`, category: `	Аудитория`, done: false },
-{ title: `В коридоре не горит свет`, romm: `Коридор, 2-й этаж	`, category: `Другое`, done: true }]
+
+const tickets = [
+  { title: `Проектор не включается`, romm: `203`, category: `Оборудование`, done: false },
+  { title: `Не закрывается окно`, romm: `105`, category: `Аудитория`, done: false },
+  { title: `В коридоре не горит свет`, romm: `Коридор, 2-й этаж`, category: `Другое`, done: true }
+]
 
 function renderTickets() {
-    mess.innerHTML = '';
+  mess.innerHTML = ''
 
-    tickets.forEach(el => {
+  if (tickets.length === 0) {
+    const li = document.createElement('li')
+    li.textContent = 'Заявок пока нет'
+    mess.append(li)
+    return
+  }
 
-        if (free.checked) {
-            if (el.done) {
-                const li = document.createElement('li');
-                li.textContent = `Проблема: ${el.title} · Комната: ${el.romm} · Категория: ${el.category}`;
-                mess.append(li);
-            }
-        }
-        else {
-            const li = document.createElement('li');
-            let status;
-            if (el.done) {
-                status = 'Выполнена';
-            }
-            else {
-                status = 'Не выполнена';
-            }
+  let visibleCount = 0
 
-            li.textContent = `Проблема: ${el.title} · Комната: ${el.romm} · Категория: ${el.category} · Статус: ${status}`;
-            mess.append(li);
-        }
-    });
+  tickets.forEach((el, index) => {
+    if (free.checked && el.done !== false) return
+
+    visibleCount++
+
+    const li = document.createElement('li')
+    const status = el.done ? 'Выполнена' : 'Не выполнена'
+    li.textContent = `Проблема: ${el.title} · Комната: ${el.romm} · Категория: ${el.category} · Статус: ${status}`
+
+    if (!el.done) {
+      const btnDone = document.createElement('button')
+      btnDone.textContent = 'Выполнить'
+      btnDone.addEventListener('click', () => {
+        tickets[index].done = true
+        renderTickets()
+      })
+      li.append(btnDone)
+    }
+
+    const btnDel = document.createElement('button')
+    btnDel.textContent = 'Удалить'
+    btnDel.addEventListener('click', () => {
+      tickets.splice(index, 1)
+      renderTickets()
+    })
+    li.append(btnDel)
+
+    mess.append(li)
+  })
+
+  if (visibleCount === 0) {
+    const li = document.createElement('li')
+    li.textContent = 'Открытых заявок нет'
+    mess.append(li)
+  }
 }
 
 ab.addEventListener('click', () => {
-    
-    if (wh.value !== null && w.value && ps.value !== null) {
-        tickets.push({ title: wh.value, romm: w.title, category: ps.value, done: false })
-    }
-    else {
-        er.textContent = "не верно указана заявка"
-    }
-    renderTickets()
-});
+  er.textContent = ''
 
-if (free.value) {
-    const buttonON = document.createElement(`button`)
-    buttonON.textContent = "Выполнить"
-    open.append(buttonON)
-}
-else {
-    const buttondelet = document.createElement(`button`)
-    buttondelet.textContent = "Удалить"
-    open.append(buttondelet)
-}
+  if (wh.value.trim() === '' || w.value.trim() === '' || ps.value === '') {
+    er.textContent = 'Неверно указана заявка'
+    return
+  }
+
+  tickets.push({
+    title: wh.value,
+    romm: w.value,
+    category: ps.options[ps.selectedIndex].text,
+    done: false
+  })
+
+  wh.value = ''
+  w.value = ''
+  ps.value = ''
+
+  renderTickets()
+})
+
+free.addEventListener('change', renderTickets)
 
 renderTickets()
