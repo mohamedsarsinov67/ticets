@@ -9,10 +9,12 @@ const closed = document.getElementById(`close`)
 const free = document.getElementById("free")
 const fls = document.getElementById("false")
 const oo = document.getElementById("onlyopen")
+const category = document.getElementById("category")
 const tickets = [{ title: `Проектор не включается`, romm: `203`, category: `Оборудование`, done: false },
 { title: `Не закрывается окно`, romm: `105`, category: `	Аудитория`, done: false },
 { title: `В коридоре не горит свет`, romm: `Коридор, 2-й этаж	`, category: `Другое`, done: true }]
 
+const burmalda = []
 function renderTickets() {
     mess.innerHTML = ''
 
@@ -28,7 +30,15 @@ function renderTickets() {
     tickets.forEach((el, index) => {
         if (free.checked && el.done !== false) return
         if (closed.checked && el.done !== true) return
-
+        if(category.value === 0){
+            burmalda.push(el)
+        }
+        if(category.value === 1){
+            burmalda.push(el)
+        }
+        if(category.value === 2){
+            burmalda.push(el)
+        }
         visibleCount++
 
         const li = document.createElement('li')
