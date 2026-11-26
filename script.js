@@ -5,7 +5,7 @@ const ab = document.getElementById(`addButton`)
 const mess = document.getElementById(`message`)
 const er = document.getElementById(`error`)
 const open = document.getElementById(`open`)
-const close = document.getElementById(`close`)
+const closed = document.getElementById(`close`)
 const free = document.getElementById("free")
 const fls = document.getElementById("false")
 const oo = document.getElementById("onlyopen")
@@ -27,6 +27,7 @@ function renderTickets() {
 
     tickets.forEach((el, index) => {
         if (free.checked && el.done !== false) return
+        if (closed.checked && el.done !== true) return
 
         visibleCount++
 
@@ -57,7 +58,11 @@ function renderTickets() {
 
     if (visibleCount === 0) {
         const li = document.createElement('li')
-        li.textContent = 'Открытых заявок нет'
+        li.textContent = free.checked
+            ? 'Открытых заявок нет'
+            : closed.checked
+                ? 'Закрытых заявок нет'
+                : 'Заявок пока нет'
         mess.append(li)
     }
 }
@@ -73,6 +78,12 @@ ab.addEventListener('click', () => {
     }
     renderTickets()
 });
-free.addEventListener('change', renderTickets)
-
+free.addEventListener('change', () => {
+    if (free.checked) closed.checked = false
+    renderTickets()
+})
+closed.addEventListener('change', () => {
+    if (closed.checked) free.checked = false
+    renderTickets()
+})
 renderTickets()
