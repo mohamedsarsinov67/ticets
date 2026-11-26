@@ -41,11 +41,12 @@ function renderTickets() {
 }
 
 ab.addEventListener('click', () => {
+    
     if (wh.value !== null && w.value && ps.value !== null) {
         tickets.push({ title: wh.value, romm: w.title, category: ps.value, done: false })
     }
     else {
-        er.value = "не верно указана заявка"
+        er.textContent = "не верно указана заявка"
     }
     renderTickets()
 });
