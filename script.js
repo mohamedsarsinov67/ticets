@@ -75,7 +75,7 @@ ab.addEventListener('click', () => {
         er.textContent = "не верно указана заявка"
     }
     else {
-        tickets.push({ title: wh.value, romm: w.value, category: ps.options[ps.selectedIndex].text, done: false })
+        tickets.push({ title: wh.value, romm: w.value, category: ps.value, done: false })
         return
     }
     renderTickets()
