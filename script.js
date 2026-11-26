@@ -14,7 +14,7 @@ const tickets = [{ title: `Проектор не включается`, romm: `2
 { title: `Не закрывается окно`, romm: `105`, category: `	Аудитория`, done: false },
 { title: `В коридоре не горит свет`, romm: `Коридор, 2-й этаж	`, category: `Другое`, done: true }]
 
-const burmalda = []
+const categories = ['Оборудование', 'Аудитория', 'Другое']
 function renderTickets() {
     mess.innerHTML = ''
 
@@ -30,15 +30,7 @@ function renderTickets() {
     tickets.forEach((el, index) => {
         if (free.checked && el.done !== false) return
         if (closed.checked && el.done !== true) return
-        if(category.value === 0){
-            burmalda.push(el)
-        }
-        if(category.value === 1){
-            burmalda.push(el)
-        }
-        if(category.value === 2){
-            burmalda.push(el)
-        }
+    
         visibleCount++
 
         const li = document.createElement('li')
@@ -96,4 +88,13 @@ closed.addEventListener('change', () => {
     if (closed.checked) free.checked = false
     renderTickets()
 })
+function fillCategories() {
+    categories.forEach(cat => {
+        const option = document.createElement('option')
+        option.value = cat
+        option.textContent = cat
+        ps.append(option)
+    })
+}
+fillCategories()
 renderTickets()
